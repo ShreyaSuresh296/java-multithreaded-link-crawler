@@ -1,0 +1,32 @@
+name: Run Java Link Crawler
+
+on:
+  push:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+jobs:
+  build-and-run:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository code
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+
+      - name: Compile Java Code
+        run: javac SmartLinkCrawler.java
+
+      - name: Run Multi-Threaded Link Crawler
+        run: java SmartLinkCrawler
+
+      - name: Upload CSV Audit Report
+        uses: actions/upload-artifact@v4
+        with:
+          name: audit-report-csv
+          path: audit_report.csv
